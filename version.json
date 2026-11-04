@@ -1,11 +1,11 @@
 {
   "app": "MacroAutomacao",
-  "version": "0.29",
+  "version": "0.30",
   "repository": "https://github.com/murylosilvalopes22-cell/MacroAutomacao",
-  "changelog": "Correcao: o programa nao abre mais uma janela do PowerShell ao iniciar e abre mais rapido. O ID do computador (licenca) continua o mesmo.",
+  "changelog": "Correcao: nao pula mais passos quando ha botoes parecidos em sequencia (espera a tela mudar antes de clicar). A espera definida no passo agora vale em qualquer velocidade, inclusive no Turbo. Nova opcao 'Nao confundir com o passo anterior' no editor.",
   "notes": "Teste UPDATE",
-  "sha256": "c01a8384975a796b1ebf089c1e2a3eae78ba0336142d0f07215dcc911fcf208c",
-  "size": 79065487,
-  "release_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/tag/v0.29",
-  "exe_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/download/v0.29/MacroAutomacao.exe"
+  "sha256": "1cbd19d2bf23157100d33b871bf611598c5bfd33a603d6166ef8f22e0a1ee58c",
+  "size": 79070694,
+  "release_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/tag/v0.30",
+  "exe_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/download/v0.30/MacroAutomacao.exe"
 }
