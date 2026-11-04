@@ -1,11 +1,11 @@
 {
   "app": "MacroAutomacao",
-  "version": "0.30",
+  "version": "0.31",
   "repository": "https://github.com/murylosilvalopes22-cell/MacroAutomacao",
-  "changelog": "Correcao: nao pula mais passos quando ha botoes parecidos em sequencia (espera a tela mudar antes de clicar). A espera definida no passo agora vale em qualquer velocidade, inclusive no Turbo. Nova opcao 'Nao confundir com o passo anterior' no editor.",
+  "changelog": "Novidades: passos de teclado (grava o que voce digita e atalhos como Ctrl+S, e da para adicionar a mao), modo Ensaiar (mostra na tela onde clicaria, sem clicar), foto da tela quando um passo falha (novo menu Falhas), agendar o inicio da repeticao (uma vez ou todos os dias) e Desfazer (Ctrl+Z) para exclusoes e mudancas na lista.",
   "notes": "Teste UPDATE",
-  "sha256": "1cbd19d2bf23157100d33b871bf611598c5bfd33a603d6166ef8f22e0a1ee58c",
-  "size": 79070694,
-  "release_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/tag/v0.30",
-  "exe_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/download/v0.30/MacroAutomacao.exe"
+  "sha256": "8eb6d4ce63a374c21cba5443fcc37c9fe6ece4bf619e56f4096fe4c691ba1b5a",
+  "size": 79127923,
+  "release_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/tag/v0.31",
+  "exe_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/download/v0.31/MacroAutomacao.exe"
 }
