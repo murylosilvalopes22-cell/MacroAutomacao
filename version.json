@@ -1,0 +1,11 @@
+{
+  "app": "MacroAutomacao",
+  "version": "0.28",
+  "repository": "https://github.com/murylosilvalopes22-cell/MacroAutomacao",
+  "changelog": "Nova interface: menu lateral, acompanhamento ao vivo da repeticao (passo atual, ciclo e progresso), editor de passos mais simples com salvamento automatico, novo icone e correcoes de estabilidade (tecla ESC, atalhos INSERT/DELETE/HOME/END/PAGE_UP/PAGE_DOWN e ajustes gravados no passo certo).",
+  "notes": "Teste UPDATE",
+  "sha256": "3d607eb6471576da570b37ea2d7a2cef2f12ffc9190605af55e4a3a6ad9cfa91",
+  "size": 79062032,
+  "release_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/tag/v0.28",
+  "exe_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/download/v0.28/MacroAutomacao.exe"
+}
