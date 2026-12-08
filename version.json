@@ -2,7 +2,7 @@
   "app": "MacroAutomacao",
   "version": "0.32",
   "repository": "https://github.com/murylosilvalopes22-cell/MacroAutomacao",
-  "changelog": "Correcao: a gravacao nao perde mais passos quando a janela do programa fica na frente. Agora a janela se esconde ao gravar e uma barrinha no topo da tela mostra quantos passos foram gravados, com o botao Parar. Clicar na janela do programa durante a gravacao mostra um aviso.",
+  "changelog": "Anti-Deimon: A gravacao nao perde mais passos quando a janela do programa fica na frente. Agora a janela se esconde ao gravar e uma barrinha no topo da tela mostra quantos passos foram gravados, com o botao Parar. Clicar na janela do programa durante a gravacao mostra um aviso.",
   "notes": "Teste UPDATE",
   "sha256": "4e6d3f4b5f48a3f29ec4bec32074e23537a0899f909854006321f61b41004892",
   "size": 79145053,
