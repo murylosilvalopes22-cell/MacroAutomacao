@@ -1,11 +1,11 @@
 {
   "app": "MacroAutomacao",
-  "version": "0.31",
+  "version": "0.32",
   "repository": "https://github.com/murylosilvalopes22-cell/MacroAutomacao",
-  "changelog": "Novidades: passos de teclado (grava o que voce digita e atalhos como Ctrl+S, e da para adicionar a mao), modo Ensaiar (mostra na tela onde clicaria, sem clicar), foto da tela quando um passo falha (novo menu Falhas), agendar o inicio da repeticao (uma vez ou todos os dias) e Desfazer (Ctrl+Z) para exclusoes e mudancas na lista.",
+  "changelog": "Correcao: a gravacao nao perde mais passos quando a janela do programa fica na frente. Agora a janela se esconde ao gravar e uma barrinha no topo da tela mostra quantos passos foram gravados, com o botao Parar. Clicar na janela do programa durante a gravacao mostra um aviso.",
   "notes": "Teste UPDATE",
-  "sha256": "8eb6d4ce63a374c21cba5443fcc37c9fe6ece4bf619e56f4096fe4c691ba1b5a",
-  "size": 79127923,
-  "release_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/tag/v0.31",
-  "exe_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/download/v0.31/MacroAutomacao.exe"
+  "sha256": "4e6d3f4b5f48a3f29ec4bec32074e23537a0899f909854006321f61b41004892",
+  "size": 79145053,
+  "release_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/tag/v0.32",
+  "exe_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/download/v0.32/MacroAutomacao.exe"
 }
