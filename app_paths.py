@@ -32,15 +32,19 @@ def get_resource_path(relative: str) -> Path:
     """
     Procura primeiro na pasta do executável (permite trocar o ícone facilmente)
     e depois no pacote interno do PyInstaller (_MEIPASS).
+
+    A interface (ui/) é o contrário: o .exe usa sempre a que veio dentro dele. Uma pasta
+    ui/ de outra versão ao lado do .exe deixaria a tela quebrada.
     """
     ext_path = get_app_dir() / relative
+    meipass = getattr(sys, "_MEIPASS", None)
+    bundled = Path(meipass) / relative if meipass else None
+    if bundled is not None and Path(relative).parts[:1] == ("ui",) and bundled.exists():
+        return bundled
     if ext_path.exists():
         return ext_path
-    meipass = getattr(sys, "_MEIPASS", None)
-    if meipass:
-        bundled = Path(meipass) / relative
-        if bundled.exists():
-            return bundled
+    if bundled is not None and bundled.exists():
+        return bundled
     return ext_path
 
 

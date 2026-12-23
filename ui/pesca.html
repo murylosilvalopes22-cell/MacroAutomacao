@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Treino de pesca</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d2438; font-family: "Segoe UI", sans-serif; user-select: none; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+/* Joguinho de treino do Criador: lançar, esperar o "!", puxar e manter a barra em cima do peixe.
+   A barra tem peso e quica nas pontas, como nos jogos de pesca de verdade. */
+const cv = document.getElementById('c'), cx = cv.getContext('2d');
+const W = 420, H = 540, TR = { x: 330, y: 60, w: 40, h: 420 }, BAR = 92;
+const BANG = { x: 90, y: 120, w: 90, h: 90 }, POP = { x: 40, y: 200, w: 250, h: 120 };
+const G = 0.18;
+const dpr = window.devicePixelRatio || 1;
+cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+cx.scale(dpr, dpr);
+
+const game = { state: 'idle', held: false, power: 0, t: 0, wait: 0, caught: 0, lost: 0, progress: 0,
+  bar: 0, v: 0, fish: 0, fv: 0, target: 0, inside: 0, frames: 0, got: false };
+window.game = game;
+
+// Onde cada coisa está na página, em pixels reais (o Criador usa para montar o macro pronto)
+window.areas = () => {
+  const s = (r) => ({ x: Math.round(r.x * dpr), y: Math.round(r.y * dpr), w: Math.round(r.w * dpr), h: Math.round(r.h * dpr) });
+  return JSON.stringify({ track: s(TR), bang: s(BANG), popup: s(POP), water: s({ x: 150, y: 330, w: 2, h: 2 }) });
+};
+
+function press() {
+  if (game.held) return;
+  game.held = true;
+  if (game.state === 'idle') { game.state = 'power'; game.power = 0; }
+  else if (game.state === 'bite') startFight();
+  else if (game.state === 'waiting') { game.state = 'idle'; }
+  else if (game.state === 'result' && game.t > 25) { game.state = 'idle'; game.held = false; }
+}
+function release() {
+  if (!game.held) return;
+  game.held = false;
+  if (game.state === 'power') { game.state = 'waiting'; game.t = 0; game.wait = 60 + Math.random() * 120; }
+}
+function startFight() {
+  Object.assign(game, { state: 'fight', t: 0, progress: 35, bar: TR.h - BAR, v: 0, fish: TR.h * .7, fv: 0, target: TR.h * .6, inside: 0, frames: 0 });
+}
+function finish(ok) {
+  game.state = 'result'; game.t = 0; game.got = ok;
+  if (ok) game.caught++; else game.lost++;
+}
+function step() {
+  game.t++;
+  if (game.state === 'power') game.power = Math.min(1, game.power + .02);
+  else if (game.state === 'waiting' && game.t > game.wait) { game.state = 'bite'; game.t = 0; }
+  else if (game.state === 'bite' && game.t > 75) { game.state = 'waiting'; game.t = 0; game.wait = 60 + Math.random() * 120; }
+  else if (game.state === 'fight') {
+    if (Math.random() < .018) game.target = Math.random() < .35 ? 20 + Math.random() * (TR.h - 40)
+      : Math.min(TR.h - 20, Math.max(20, game.fish + (Math.random() - .5) * 200));
+    game.fv += ((game.target - game.fish) / 55 - game.fv) / 5;
+    game.fish = Math.min(TR.h - 14, Math.max(14, game.fish + game.fv));
+    const on = isOn();
+    game.v += (game.held ? -G : G) * (on ? .6 : 1);
+    game.bar += game.v;
+    if (game.bar < 0) { game.bar = 0; game.v *= -2 / 3; }
+    if (game.bar > TR.h - BAR) { game.bar = TR.h - BAR; game.v *= -2 / 3; }
+    game.frames++; if (on) game.inside++;
+    game.progress += on ? .16 : -.22;
+    if (game.progress >= 100) finish(true); else if (game.progress <= 0) finish(false);
+  }
+}
+const isOn = () => game.fish >= game.bar && game.fish <= game.bar + BAR;
+
+function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect(x, y, w, h, r); }
+function text(s, x, y, size, color, align) { cx.font = `600 ${size}px "Segoe UI"`; cx.fillStyle = color; cx.textAlign = align || 'left'; cx.fillText(s, x, y); }
+function draw() {
+  cx.fillStyle = '#8fc7ea'; cx.fillRect(0, 0, W, 300);
+  cx.fillStyle = '#1f5f8f'; cx.fillRect(0, 300, W, H - 300);
+  cx.fillStyle = '#6b4a2f'; cx.fillRect(0, 285, 130, 16);
+  cx.fillStyle = '#33415c'; rr(60, 215, 26, 50, 8); cx.fill();
+  cx.fillStyle = '#f1c9a5'; cx.beginPath(); cx.arc(73, 203, 13, 0, 7); cx.fill();
+  cx.fillStyle = '#33415c'; cx.fillRect(62, 262, 9, 24); cx.fillRect(76, 262, 9, 24);
+  cx.strokeStyle = '#3b2a1a'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(84, 235); cx.lineTo(150, 170); cx.stroke();
+  if (['waiting', 'bite', 'fight'].includes(game.state)) {
+    cx.strokeStyle = '#ffffff'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(150, 170); cx.lineTo(200, 335); cx.stroke();
+    cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(200, 338 + Math.sin(performance.now() / 250) * 2, 6, 0, 7); cx.fill();
+  }
+  if (game.state === 'bite') {
+    cx.fillStyle = '#ffd400'; rr(BANG.x + 20, BANG.y + 10, 50, 66, 12); cx.fill();
+    text('!', BANG.x + 45, BANG.y + 62, 54, '#7a1f00', 'center');
+  }
+  if (game.state === 'power') {
+    cx.fillStyle = '#0d2438'; rr(28, 150, 90, 14, 7); cx.fill();
+    cx.fillStyle = '#ff9f1c'; rr(30, 152, 86 * game.power, 10, 5); cx.fill();
+  }
+  if (game.state === 'fight') {
+    cx.fillStyle = '#5b3a1e'; rr(TR.x - 10, TR.y - 10, TR.w + 40, TR.h + 20, 10); cx.fill();
+    cx.fillStyle = '#3f8fd0'; cx.fillRect(TR.x, TR.y, TR.w, TR.h);
+    cx.fillStyle = isOn() ? '#78dc3c' : '#5faa46'; cx.fillRect(TR.x + 4, TR.y + game.bar, TR.w - 8, BAR);
+    const y = TR.y + game.fish, x = TR.x + TR.w / 2;
+    cx.fillStyle = '#ff6a3d'; cx.beginPath(); cx.ellipse(x - 2, y, 11, 8, 0, 0, 7); cx.fill();
+    cx.beginPath(); cx.moveTo(x + 7, y); cx.lineTo(x + 15, y - 8); cx.lineTo(x + 15, y + 8); cx.fill();
+    cx.fillStyle = '#101010'; cx.beginPath(); cx.arc(x - 7, y - 2, 1.8, 0, 7); cx.fill();
+    cx.fillStyle = '#2a1a0d'; cx.fillRect(TR.x + TR.w + 8, TR.y, 12, TR.h);
+    cx.fillStyle = `hsl(${game.progress * 1.1}, 85%, 50%)`;
+    cx.fillRect(TR.x + TR.w + 8, TR.y + TR.h * (1 - game.progress / 100), 12, TR.h * game.progress / 100);
+  }
+  if (game.state === 'result') {
+    cx.fillStyle = '#6d3df2'; rr(POP.x, POP.y, POP.w, POP.h, 16); cx.fill();
+    text(game.got ? 'Pegou o peixe!' : 'O peixe escapou', POP.x + POP.w / 2, POP.y + 55, 24, '#ffffff', 'center');
+    text('clique para continuar', POP.x + POP.w / 2, POP.y + 85, 14, '#e4dbff', 'center');
+  }
+  text(`Peixes: ${game.caught}    Escaparam: ${game.lost}`, 16, 28, 16, '#0d2438');
+  const tip = { idle: 'Segure o mouse (ou Espaço) para lançar', power: 'Solte para lançar', waiting: 'Espere o "!"',
+    bite: 'Clique agora!', fight: 'Segure para subir, solte para descer', result: '' }[game.state];
+  text(tip, 16, H - 20, 15, '#ffffff');
+}
+cv.addEventListener('mousedown', (e) => { if (e.button === 0) press(); });
+window.addEventListener('mouseup', release);
+window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) press(); } });
+window.addEventListener('keyup', (e) => { if (e.code === 'Space') release(); });
+
+let last = performance.now(), acc = 0;
+function loop(now) {
+  acc = Math.min(200, acc + now - last); last = now;
+  while (acc >= 1000 / 60) { step(); acc -= 1000 / 60; }
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

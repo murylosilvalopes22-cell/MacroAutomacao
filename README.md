@@ -10,6 +10,7 @@ Programa de macro de código aberto para repetição de ações no Windows.
 - Reconhece cada botão pela imagem, pelo contorno das letras e pela cor.
 - Espera o botão aparecer, pula o passo ou para tudo, como você escolher em cada passo.
 - Modo ensaio: mostra onde clicaria, sem clicar nem digitar.
+- Criador: desenhe um macro com blocos que enxergam a tela, por cor ou por imagem, e seguem um alvo.
 - Agendamento, fotos das falhas, Desfazer e atualização automática.
 
 Atalhos padrão: **F8** grava, **F9** repete, **ESC** para.
@@ -44,6 +45,7 @@ Para gerar o `.exe`:
 | `smart_macro.py` | Programa principal: gravação, repetição e edição dos passos |
 | `vision_engine.py` | Captura da tela e reconhecimento dos botões |
 | `keyboard_input.py` | Passos de teclado |
+| `creator.py`, `creator_*.py` | Criador: macros desenhados em blocos |
 | `record_bar.py` | Barrinha no topo da tela com o andamento e o botão Parar |
 | `auto_updater.py` | Atualização pelo GitHub, com conferência do arquivo baixado |
 | `ui/` | Interface (HTML, CSS e JavaScript) |

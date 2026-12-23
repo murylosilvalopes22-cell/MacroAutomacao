@@ -94,7 +94,7 @@ function apiCall(method, ...args) {
 }
 
 /* ==================== NAVEGAÇÃO ==================== */
-const TAB_COUNT = 6;
+const TAB_COUNT = 7;
 
 function switchTab(idx) {
   if (idx !== 1) stopComboCapture();
@@ -103,6 +103,7 @@ function switchTab(idx) {
   document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === `tabPane${idx}`));
   try { localStorage.setItem('macro.tab', String(idx)); } catch (e) {}
   if (idx === 5) loadFailures();
+  if (window.crSetActive) window.crSetActive(idx === 6);
 }
 
 /* ==================== TOASTS ==================== */
@@ -209,6 +210,7 @@ window.receiveFullState = function (state) {
   $('legRec').textContent = hk.record;
   $('legPlay').textContent = hk.play;
   $('legStop').textContent = hk.stop;
+  $('crRunKey').textContent = hk.play;
 
   renderControls();
   renderLicense();
@@ -1373,6 +1375,7 @@ function initEvents() {
       return;
     }
     if (typing || document.querySelector('.modal-backdrop.open')) return;
+    if (appState.currentTab === 6) return;  // o Criador tem os próprios atalhos (creator.js)
     if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey && (ev.key === 'z' || ev.key === 'Z')) {
       ev.preventDefault();
       if ((appState.undo || {}).available) apiCall('undo');

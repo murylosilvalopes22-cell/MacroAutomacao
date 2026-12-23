@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MacroAutomacao</title>
 <link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="creator.css" />
 </head>
 <body>
 
@@ -46,6 +47,12 @@
     <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></g></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="15" width="8" height="6" rx="1.5"/><path d="M7 9v6a3 3 0 0 0 3 3h3"/></g></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-5 9-6 13-2l5-4v12l-5-4c-4 4-10 3-13-2Z"/><path d="M8 11h.01"/></g></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M12 9 5 15v6M12 9l7 6v6"/></g></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7Z"/><path d="M10 20a2 2 0 0 0 4 0"/></g></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 4 8 20M16 4l-2 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></g></symbol>
   </defs>
 </svg>
 
@@ -88,6 +95,11 @@
       <button class="nav-btn" data-tab="5" onclick="switchTab(5)" title="Fotos da tela quando um passo falhou">
         <svg><use href="#i-camera"/></svg><span class="nav-label">Falhas</span><span class="nav-badge alert" id="navFailCount" hidden>0</span>
       </button>
+      <div class="nav-sep"></div>
+      <button class="nav-btn" data-tab="6" onclick="switchTab(6)" title="Criador: desenhe um macro que enxerga a tela">
+        <svg><use href="#i-flow"/></svg><span class="nav-label">Criador</span>
+      </button>
+      <div class="nav-sep"></div>
       <button class="nav-btn" data-tab="3" onclick="switchTab(3)" title="Atalhos e tema">
         <svg><use href="#i-gear"/></svg><span class="nav-label">Configurações</span>
       </button>
@@ -636,6 +648,36 @@
         </div>
       </section>
 
+      <!-- ==================== PÁGINA 6: CRIADOR ==================== -->
+      <section class="page" id="tabPane6">
+        <div class="cr-top">
+          <input class="input" id="crName" maxlength="80" aria-label="Nome do macro" />
+          <button class="btn" id="crOpen" title="Abrir outro macro"><svg><use href="#i-folder"/></svg><span class="lbl">Abrir</span></button>
+          <button class="btn" id="crNew" title="Criar um macro novo"><svg><use href="#i-plus"/></svg><span class="lbl">Novo</span></button>
+          <button class="icon-btn" id="crUndo" title="Desfazer (Ctrl+Z)"><svg><use href="#i-undo"/></svg></button>
+          <button class="icon-btn" id="crMore" title="Mais opções"><svg><use href="#i-more"/></svg></button>
+          <div class="spacer"></div>
+          <button class="cr-chip" id="crProblem"><span></span></button>
+          <button class="btn" id="crPractice" title="Abre um joguinho de pesca com um macro já pronto"><svg><use href="#i-fish"/></svg><span class="lbl">Treino de pesca</span></button>
+          <button class="btn cr-run" id="crRun"><svg><use href="#i-play"/></svg>Rodar <kbd id="crRunKey">F9</kbd></button>
+        </div>
+        <div class="cr-body">
+          <div class="cr-pal" id="crPal"></div>
+          <div class="cr-board" id="crBoard" tabindex="0" aria-label="Desenho do macro">
+            <div class="cr-world" id="crWorld"><svg id="crEdges"></svg><div id="crNodes"></div></div>
+            <div class="cr-zoom">
+              <button data-z="out" title="Diminuir">−</button><button data-z="fit" title="Ver tudo" id="crZoomLbl">100%</button><button data-z="in" title="Aumentar">+</button>
+            </div>
+            <div class="cr-welcome" id="crWelcome"></div>
+          </div>
+          <div class="cr-side">
+            <div class="cr-tabs">
+              <button data-panel="block">Bloco</button><button data-panel="eyes">Olhos <span id="crEyeCount"></span></button>
+            </div>
+            <div class="cr-panel" id="crPanel"></div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 </div>
@@ -688,6 +730,21 @@
   </div>
 </div>
 
+<!-- ==================== CRIADOR: EDITOR DO OLHO ==================== -->
+<div class="modal-backdrop" id="crEyeModal">
+  <div class="modal cr-ed">
+    <div class="cr-ed-head" id="crEdHead"></div>
+    <div class="cr-ed-body" id="crEdBody">
+      <div class="cr-view" id="crView">
+        <canvas id="crCanvas"></canvas>
+        <div class="cr-view-empty" id="crViewEmpty"></div>
+        <div class="cr-view-tip" id="crTip"></div>
+      </div>
+      <div class="cr-ed-side" id="crEdSide"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== MODAL DE LICENÇA ==================== -->
 <div class="modal-backdrop" id="licenseModal">
   <div class="modal">
@@ -717,5 +774,6 @@
 </div>
 
 <script src="app.js"></script>
+<script src="creator.js"></script>
 </body>
 </html>

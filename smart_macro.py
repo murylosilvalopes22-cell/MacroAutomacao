@@ -78,6 +78,7 @@ from keyboard_input import (
     short_text,
 )
 from failure_log import FailureLog
+from creator import Creator
 from record_bar import RecordBar
 from run_scheduler import RunScheduler
 from screen_marker import ScreenMarker
@@ -490,6 +491,10 @@ class MacroWebViewAPI:
     def clear_failures(self) -> None:
         self._app.clear_failures()
 
+    # ---------- Criador (macros desenhados) ----------
+    def cr(self, name: str, args: Optional[List[Any]] = None) -> Dict[str, Any]:
+        return self._app.creator.call(str(name), list(args or []))
+
 
 class MacroWebViewApp:
     """
@@ -542,6 +547,7 @@ class MacroWebViewApp:
 
         # Barrinha com botão Parar enquanto a janela está escondida (gravando, repetindo, ensaiando)
         self.record_bar = RecordBar(on_stop=self._stop_from_bar)
+        self.creator = Creator(self)  # segunda parte do programa: macros desenhados
         self._hidden_for_run = False  # a repetição escondeu a janela (e deve trazê-la de volta)
 
         # Fotos de falhas e agendamento
@@ -626,6 +632,14 @@ class MacroWebViewApp:
                     self.toggle_playback()
                 elif action == "stop_all":
                     self.stop_all()
+                elif action == "creator_run":
+                    self._eval_js("window.crRunHotkey && window.crRunHotkey();")
+                elif action == "creator_no_rec":
+                    self._toast("Para gravar, saia da aba Criador.", "warn")
+                elif action == "creator_photo":
+                    self.creator.photo_take()
+                elif action == "creator_stop":
+                    self.creator.stop()
             except Exception as exc:
                 log.exception("Erro ao despachar ação '%s': %s", action, exc)
 
@@ -998,7 +1012,7 @@ class MacroWebViewApp:
         self._toast("Agendamento cancelado.", "info")
 
     def _on_schedule_fire(self) -> None:
-        if self.is_playing or self.is_recording or self.is_processing_recording:
+        if self.is_playing or self.is_recording or self.is_processing_recording or self.creator.busy:
             self._toast("Chegou a hora agendada, mas o programa já estava ocupado — o agendamento foi ignorado.", "warn")
             return
         with self._steps_lock:
@@ -1120,6 +1134,10 @@ class MacroWebViewApp:
                 self.enqueue_action(("apply_hotkey", target, key_name))
                 return
 
+            # Criador: com a aba aberta ou um macro desenhado rodando, os atalhos são dele
+            if self._creator_hotkey(key_name):
+                return
+
             # Parar: sinaliza na hora (barato) e deixa a atualização da tela para a fila.
             # Só age se algo estiver rodando — antes, qualquer ESC no Windows
             # reenviava o estado completo (com todas as imagens) para a interface.
@@ -1141,6 +1159,27 @@ class MacroWebViewApp:
                 self._enqueue_recorded_key(key)
         except Exception as exc:
             log.debug("Erro no key press listener: %s", exc)
+
+    def _creator_hotkey(self, key_name: str) -> bool:
+        cr = self.creator
+        if cr.running:
+            if key_name in (self.hotkey_stop, "ESC", self.hotkey_play):
+                cr.stop()
+            return True
+        if cr.photo_wait:
+            if key_name == self.hotkey_record:
+                self.enqueue_action("creator_photo")
+            elif key_name in (self.hotkey_stop, "ESC"):
+                self.enqueue_action("creator_stop")
+            return True
+        if cr.active and not (self.is_playing or self.is_recording or self.is_processing_recording):
+            if key_name == self.hotkey_play:
+                self.enqueue_action("creator_run")
+                return True
+            if key_name == self.hotkey_record:
+                self.enqueue_action("creator_no_rec")
+                return True
+        return False
 
     def _enqueue_recorded_key(self, key: Any) -> None:
         """Ainda dentro do hook: só copia os dados da tecla e o estado dos modificadores."""
@@ -1484,7 +1523,11 @@ class MacroWebViewApp:
     # ==================== CONTROLE DE GRAVAÇÃO E REPRODUÇÃO ====================
     def _stop_from_bar(self) -> None:
         """Botão "Parar" da barrinha: termina a gravação ou a repetição (nunca começa uma nova)."""
-        if self.is_playing:
+        if self.creator.photo_wait:
+            self.enqueue_action("creator_photo")
+        elif self.creator.running:
+            self.creator.stop()
+        elif self.is_playing:
             self.stop_all()
         elif self.is_recording and not self.is_processing_recording:
             self.enqueue_action("toggle_recording")
@@ -1494,7 +1537,7 @@ class MacroWebViewApp:
             self._update_status_ui("BLOQUEADO: Licença não ativada!", "#EF4444")
             self._eval_js("window.openLicenseModal && window.openLicenseModal(true);")
             return
-        if self.is_processing_recording:
+        if self.is_processing_recording or self.creator.busy:
             return
         if self.is_playing:
             self.stop_all()
@@ -1776,7 +1819,7 @@ class MacroWebViewApp:
             self._update_status_ui("BLOQUEADO: Licença não ativada!", "#EF4444")
             self._eval_js("window.openLicenseModal && window.openLicenseModal(true);")
             return
-        if self.is_processing_recording:
+        if self.is_processing_recording or self.creator.busy:
             return
         if self.is_recording:
             if not rehearsal:
@@ -2904,6 +2947,7 @@ class MacroWebViewApp:
             self.stop_event.set()
             self.is_playing = False
         self.is_recording = False
+        self.creator.shutdown()
         self.record_bar.hide()
 
         self._stop_mouse_listener()
@@ -2922,6 +2966,7 @@ class MacroWebViewApp:
 
     def close(self) -> None:
         self._is_closing = True
+        self.creator.shutdown()  # solta as teclas que o macro estiver segurando antes de sair
         threading.Thread(target=self._cleanup_on_exit, daemon=True).start()
         if self.window is not None:
             try:

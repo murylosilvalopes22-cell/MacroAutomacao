@@ -222,6 +222,8 @@ MODES = {
     "record": ("GRAVANDO", C_BORDER, C_DOT_ON, C_DOT_OFF),
     "play": ("REPETINDO", _rgb(34, 197, 94), _rgb(34, 197, 94), _rgb(20, 83, 45)),
     "rehearsal": ("ENSAIANDO", _rgb(56, 189, 248), _rgb(56, 189, 248), _rgb(12, 74, 110)),
+    "creator": ("MACRO", _rgb(167, 139, 250), _rgb(167, 139, 250), _rgb(76, 29, 149)),
+    "photo": ("FOTO", _rgb(245, 158, 11), _rgb(245, 158, 11), _rgb(120, 53, 15)),
 }
 
 
@@ -552,7 +554,8 @@ class RecordBar:
             _gdi32.SelectObject(mem, btn)
             br_r = self._px(10)
             _gdi32.RoundRect(mem, bl, bt, br, bb, br_r, br_r)
-            self._text(mem, f"■  Parar  ({self._hotkey})", (bl, bt, br, bb), "btn", C_TITLE, DT_CENTER)
+            label = "Fotografar" if self._mode == "photo" else "■  Parar"
+            self._text(mem, f"{label}  ({self._hotkey})", (bl, bt, br, bb), "btn", C_TITLE, DT_CENTER)
 
             _gdi32.BitBlt(hdc, 0, 0, w, h, mem, 0, 0, SRCCOPY)
         finally:

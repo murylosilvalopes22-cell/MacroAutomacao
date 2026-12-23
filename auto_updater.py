@@ -32,7 +32,7 @@ from typing import Callable, Optional, Tuple
 
 from app_paths import APP_NAME, get_app_dir, get_data_dir, log
 
-CURRENT_VERSION = "0.33"
+CURRENT_VERSION = "0.34"
 GITHUB_OWNER = "murylosilvalopes22-cell"
 GITHUB_REPO = "MacroAutomacao"
 GITHUB_REPO_URL = f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}"
