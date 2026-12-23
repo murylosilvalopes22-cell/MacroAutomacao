@@ -30,7 +30,12 @@ python -m venv .venv
 Ou dê dois cliques em `Iniciar_SmartMacro.bat`, que faz isso sozinho. Se não houver Python no
 computador, ele instala pelo winget.
 
-Para gerar o `.exe`, use `Compilar_EXE.bat`.
+Para gerar o `.exe`:
+
+```powershell
+.venv\Scripts\pip install pyinstaller
+.venv\Scripts\pyinstaller MacroAutomacao.spec
+```
 
 ## Arquivos principais
 
