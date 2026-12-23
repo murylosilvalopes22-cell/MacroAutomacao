@@ -1,0 +1,25 @@
+# Ambiente / build
+.venv/
+build/
+dist/
+__pycache__/
+*.pyc
+
+# Binarios e pacotes gerados
+*.exe
+*.zip
+_aplicar_update_macro.bat
+
+# Gravacoes do usuario (contem capturas de tela)
+*.json
+!version.json
+
+# Seguranca e Chaves Privadas do Desenvolvedor (NUNCA COMMITTAR)
+master_private_key.pem
+*.pem
+gerar_licenca*.py
+Gerar_Licenca*.bat
+admin_*.py
+
+# Mapa do graphify (resumo do codigo-fonte, nao publicar)
+graphify-out/

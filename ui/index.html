@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MacroAutomacao</title>
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+
+<!-- ==================== ÍCONES (SVG SPRITE) ==================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="currentColor"/></symbol>
+    <symbol id="i-stoprec" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></g></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></g></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></g></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></g></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="m8 17 4 4 4-4"/><path d="M20.4 15.6A5 5 0 0 0 18 6h-1.26A8 8 0 1 0 4 14.9"/></g></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></g></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></g></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3.5 18.5 10l-5.8 1.7L10 17.8 5 3.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-drag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke-dasharray="2.5 2.5"/><path d="M13 13l7 2.5-3 1-1 3-3-6.5Z" fill="currentColor"/></g></symbol>
+    <symbol id="i-hold" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></g></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.5 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></g></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></g></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+    <symbol id="i-alarm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- ==================== BARRA LATERAL ==================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgBrand" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5840E6"/><stop offset="1" stop-color="#08B2D6"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#lgBrand)"/>
+          <path d="M47.13 20.48 A19.2 19.2 0 1 1 24.81 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M31.3 11.9 L22.71 9.31 L26.91 19.69 Z" fill="#fff"/>
+          <circle cx="39.81" cy="14.76" r="4.9" fill="#fff"/>
+          <circle cx="39.81" cy="14.76" r="3.7" fill="#F43F5E"/>
+          <path d="M26.8 23.17 L26.8 39.47 L31.2 35.72 L33.97 41.43 L36.58 40.2 L33.81 34.58 L39.19 34.58 Z" fill="#fff" stroke="#251E64" stroke-width="1.1" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">MacroAutomação</div>
+        <div class="brand-ver" id="brandVersion">v0.00</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="0" onclick="switchTab(0)" title="Passos gravados">
+        <svg><use href="#i-list"/></svg><span class="nav-label">Passos</span><span class="nav-badge" id="navStepCount">0</span>
+      </button>
+      <button class="nav-btn" data-tab="1" onclick="switchTab(1)" title="Editar o passo selecionado">
+        <svg><use href="#i-edit"/></svg><span class="nav-label">Editar passo</span>
+      </button>
+      <button class="nav-btn" data-tab="2" onclick="switchTab(2)" title="Velocidade, repetição e agendamento">
+        <svg><use href="#i-repeat"/></svg><span class="nav-label">Repetição</span><span class="nav-dot sched" id="navSchedDot"></span>
+      </button>
+      <button class="nav-btn" data-tab="5" onclick="switchTab(5)" title="Fotos da tela quando um passo falhou">
+        <svg><use href="#i-camera"/></svg><span class="nav-label">Falhas</span><span class="nav-badge alert" id="navFailCount" hidden>0</span>
+      </button>
+      <button class="nav-btn" data-tab="3" onclick="switchTab(3)" title="Atalhos e tema">
+        <svg><use href="#i-gear"/></svg><span class="nav-label">Configurações</span>
+      </button>
+      <button class="nav-btn" data-tab="4" onclick="switchTab(4)" title="Atualizações e licença">
+        <svg><use href="#i-cloud"/></svg><span class="nav-label">Atualizações</span><span class="nav-dot" id="navUpdateDot"></span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="hk-legend" id="hkLegend">
+        <div><kbd id="legRec">F8</kbd><span>Gravar</span></div>
+        <div><kbd id="legPlay">F9</kbd><span>Repetir</span></div>
+        <div><kbd id="legStop">ESC</kbd><span>Parar</span></div>
+      </div>
+      <button class="lic-chip" id="btnLicenseTop" onclick="openLicenseModal()">
+        <svg><use href="#i-crown"/></svg><span id="licChipText">Licença</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="controls">
+        <button class="ctl ctl-rec" id="btnRecord" onclick="apiCall('toggle_recording')">
+          <svg class="ctl-ico"><use href="#i-rec" id="icoRec"/></svg>
+          <span class="ctl-text"><span class="ctl-label" id="lblRecBtn">Gravar</span><kbd id="kbdRec">F8</kbd></span>
+        </button>
+        <button class="ctl ctl-play" id="btnPlay" onclick="apiCall('toggle_playback')">
+          <svg class="ctl-ico"><use href="#i-play" id="icoPlay"/></svg>
+          <span class="ctl-text"><span class="ctl-label" id="lblPlayBtn">Repetir</span><kbd id="kbdPlay">F9</kbd></span>
+        </button>
+        <button class="ctl ctl-stop" id="btnStop" onclick="apiCall('stop_all')">
+          <svg class="ctl-ico"><use href="#i-stop"/></svg>
+          <span class="ctl-text"><span class="ctl-label">Parar</span><kbd id="kbdStop">ESC</kbd></span>
+        </button>
+        <button class="ctl ctl-rehearse" id="btnRehearse" onclick="apiCall('start_rehearsal')" title="Modo ensaio: mostra na tela onde clicaria, sem clicar nem digitar">
+          <svg class="ctl-ico"><use href="#i-eye"/></svg>
+          <span class="ctl-text"><span class="ctl-label" id="lblRehearseBtn">Ensaiar</span></span>
+        </button>
+      </div>
+
+      <div class="top-right">
+        <button class="sched-chip" id="schedChip" onclick="switchTab(2)" title="Repetição agendada — clique para ver ou cancelar" hidden>
+          <svg><use href="#i-alarm"/></svg><span id="schedChipText">08:00</span>
+        </button>
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <div class="status-texts">
+            <div class="status-title" id="lblGlobalState">PRONTO</div>
+            <div class="status-sub" id="lblGlobalSub">Aguardando comando</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Faixa dinâmica de execução (gravação / repetição) -->
+    <div class="run-strip" id="runStrip">
+      <div class="run-inner">
+      <div class="run-info">
+        <span class="run-badge" id="runBadge">REPETINDO</span>
+        <span class="run-text" id="runText">Preparando...</span>
+        <span class="run-cycle" id="lblCycleCount">Ciclo 0</span>
+      </div>
+      <div class="run-track"><div class="run-fill" id="runFill"></div></div>
+      </div>
+    </div>
+
+    <div class="pages">
+
+      <!-- ==================== PÁGINA 0: PASSOS ==================== -->
+      <section class="page active" id="tabPane0">
+        <div class="page-head">
+          <div>
+            <h1>Passos gravados</h1>
+            <p class="page-sub"><span id="lblStepCount">0 passos</span> · clique para selecionar, duplo clique para editar, Ctrl+Z desfaz</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn" id="btnUndo" onclick="apiCall('undo')" title="Nada para desfazer (Ctrl+Z)" disabled><svg><use href="#i-undo"/></svg>Desfazer</button>
+            <button class="btn" onclick="addKeyStep()" title="Adiciona um passo que digita um texto ou aperta uma tecla/atalho"><svg><use href="#i-key"/></svg>Adicionar teclado</button>
+            <span class="head-sep"></span>
+            <button class="btn" onclick="openRecording()"><svg><use href="#i-folder"/></svg>Abrir</button>
+            <button class="btn btn-primary" onclick="apiCall('save_recording')"><svg><use href="#i-save"/></svg>Salvar</button>
+            <button class="btn btn-ghost-danger" onclick="confirmClearSteps()" title="Apagar todos os passos"><svg><use href="#i-trash"/></svg>Limpar</button>
+          </div>
+        </div>
+
+        <div class="steps-list" id="stepsListContainer" tabindex="0"></div>
+      </section>
+
+      <!-- ==================== PÁGINA 1: EDITAR PASSO ==================== -->
+      <section class="page" id="tabPane1">
+        <div class="page-head">
+          <div class="editor-title-wrap">
+            <button class="icon-btn" onclick="selectRelative(-1)" title="Passo anterior"><svg><use href="#i-left"/></svg></button>
+            <div>
+              <h1 id="edTitle">Editar passo</h1>
+              <p class="page-sub" id="edSub">Selecione um passo na lista</p>
+            </div>
+            <button class="icon-btn" onclick="selectRelative(1)" title="Próximo passo"><svg><use href="#i-right"/></svg></button>
+          </div>
+          <span class="save-hint" id="saveHint"><svg><use href="#i-check"/></svg>Salvo automaticamente</span>
+        </div>
+
+        <div class="editor-empty" id="editorEmpty">
+          <svg><use href="#i-edit"/></svg>
+          <h3>Nenhum passo selecionado</h3>
+          <p>Grave alguns cliques e depois escolha um passo na lista para ajustar.</p>
+          <button class="btn btn-primary" onclick="switchTab(0)">Ver lista de passos</button>
+        </div>
+
+        <div class="editor" id="editorBody">
+          <!-- Pré-visualizações -->
+          <div class="card only-click">
+            <div class="card-title"><svg><use href="#i-eye"/></svg>O que o programa procura na tela</div>
+            <div class="previews">
+              <figure class="pv pv-wide"><div class="pv-frame" id="prevContext">—</div><figcaption>Onde foi clicado</figcaption></figure>
+              <figure class="pv"><div class="pv-frame" id="prevTemplate">—</div><figcaption>Botão salvo</figcaption></figure>
+              <figure class="pv"><div class="pv-frame" id="prevLetters">—</div><figcaption>Contorno + letras</figcaption></figure>
+              <figure class="pv"><div class="pv-frame live" id="prevLive">—</div><figcaption>Tela agora</figcaption></figure>
+            </div>
+
+            <div class="diag">
+              <div class="color-chips">
+                <div class="color-chip"><i id="swatchExact"></i><span id="lblExactColor">Cor do clique: —</span></div>
+                <div class="color-chip"><i id="swatchPatch"></i><span id="lblPatchColor">Cor do botão: —</span></div>
+              </div>
+              <div class="meters" id="lblLiveScores">
+                <div class="meter"><span>Visão</span><div class="m-track"><div class="m-fill" id="mVis"></div></div><b id="mVisV">--</b></div>
+                <div class="meter"><span>Contorno</span><div class="m-track"><div class="m-fill" id="mLet"></div></div><b id="mLetV">--</b></div>
+                <div class="meter"><span>Cor</span><div class="m-track"><div class="m-fill" id="mCol"></div></div><b id="mColV">--</b></div>
+              </div>
+            </div>
+            <div class="verif" id="lblVerifBanner">Pronto</div>
+
+            <div class="test-row">
+              <button class="btn" onclick="saveAndTestStep(false)"><svg><use href="#i-target"/></svg>Testar (só mover o mouse)</button>
+              <button class="btn btn-primary" onclick="saveAndTestStep(true)"><svg><use href="#i-cursor"/></svg>Testar e clicar</button>
+            </div>
+          </div>
+
+          <!-- Teclado (só para passos de teclado) -->
+          <div class="card only-keys">
+            <div class="card-title"><svg><use href="#i-key"/></svg>Teclado</div>
+            <div class="segmented segmented-row" data-target="selKeyMode">
+              <button type="button" data-value="text"><svg><use href="#i-text"/></svg>Digitar um texto</button>
+              <button type="button" data-value="combo"><svg><use href="#i-key"/></svg>Apertar tecla ou atalho</button>
+            </div>
+            <select id="selKeyMode" hidden><option value="text">text</option><option value="combo">combo</option></select>
+
+            <div class="field key-text-panel">
+              <label for="inpKeyText">Texto para digitar</label>
+              <textarea class="input textarea" id="inpKeyText" rows="3" placeholder="Ex.: João da Silva"></textarea>
+              <span class="hint">Acentos funcionam normalmente. Cada quebra de linha vira um Enter.</span>
+            </div>
+
+            <div class="key-combo-panel">
+              <div class="field">
+                <label for="inpKeyCombo">Tecla ou atalho</label>
+                <div class="field-row">
+                  <input type="text" class="input mono" id="inpKeyCombo" placeholder="Ex.: Ctrl+S" spellcheck="false" />
+                  <button class="btn" id="btnCaptureCombo" onclick="toggleComboCapture()"><svg><use href="#i-rec"/></svg><span>Gravar atalho</span></button>
+                </div>
+              </div>
+              <div class="quick-keys" id="quickKeys">
+                <button type="button" data-combo="ENTER">Enter</button>
+                <button type="button" data-combo="TAB">Tab</button>
+                <button type="button" data-combo="SHIFT+TAB">Shift+Tab</button>
+                <button type="button" data-combo="ESC">Esc</button>
+                <button type="button" data-combo="CTRL+A">Ctrl+A</button>
+                <button type="button" data-combo="CTRL+C">Ctrl+C</button>
+                <button type="button" data-combo="CTRL+V">Ctrl+V</button>
+                <button type="button" data-combo="CTRL+S">Ctrl+S</button>
+                <button type="button" data-combo="CTRL+Z">Ctrl+Z</button>
+                <button type="button" data-combo="DELETE">Delete</button>
+                <button type="button" data-combo="F5">F5</button>
+                <button type="button" data-combo="ALT+TAB">Alt+Tab</button>
+                <button type="button" data-combo="DOWN">↓</button>
+                <button type="button" data-combo="UP">↑</button>
+              </div>
+              <div class="field">
+                <label for="inpKeyRepeat">Quantas vezes apertar</label>
+                <input type="number" class="input input-num" id="inpKeyRepeat" min="1" max="500" step="1" />
+              </div>
+            </div>
+
+            <div class="verif" id="lblKeyBanner">Pronto</div>
+            <div class="test-row single">
+              <button class="btn btn-primary" onclick="testKeyStep()"><svg><use href="#i-play"/></svg>Testar — começa em 3 segundos</button>
+            </div>
+            <span class="hint">O texto vai para onde estiver o cursor. Deixe antes deste passo o clique no campo certo. Ao testar, clique no outro programa durante a contagem.</span>
+          </div>
+
+          <!-- Identificação e tempo (todos os passos) -->
+          <div class="card">
+            <div class="card-title"><svg><use href="#i-text"/></svg>Nome e espera</div>
+            <div class="field">
+              <label for="inpStepName">Nome do passo</label>
+              <div class="field-row">
+                <input type="text" class="input" id="inpStepName" placeholder="Ex.: Botão Confirmar" />
+                <span class="coord-tag only-click" id="lblStepCoords">X 0 · Y 0</span>
+              </div>
+            </div>
+            <div class="field only-click">
+              <label for="inpStepText">Texto do botão <em>(opcional)</em></label>
+              <div class="field-row">
+                <input type="text" class="input" id="inpStepText" placeholder="Texto que aparece no botão" />
+                <button class="btn btn-sm" onclick="apiCall('reread_ocr')">Ler texto (OCR)</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="inpStepDelay">Esperar antes deste passo <em>(segundos)</em></label>
+              <input type="number" class="input input-short" id="inpStepDelay" step="0.05" min="0.02" max="300" />
+            </div>
+            <label class="switch-row">
+              <input type="checkbox" id="chkDelayLocked" />
+              <span class="switch"></span>
+              <span class="switch-text"><b>Espera fixa</b><small>Espera exatamente o tempo acima, mesmo no Turbo. Liga sozinho quando você muda a espera.</small></span>
+            </label>
+          </div>
+
+          <!-- Ação do mouse -->
+          <div class="card only-click">
+            <div class="card-title"><svg><use href="#i-cursor"/></svg>Ação do mouse</div>
+            <div class="field">
+              <label for="selStepButton">Tipo de clique</label>
+              <select class="input input-mid" id="selStepButton">
+                <option value="left">Clique esquerdo</option>
+                <option value="right">Clique direito</option>
+                <option value="double">Duplo clique</option>
+                <option value="middle">Clique do meio</option>
+              </select>
+            </div>
+
+            <label class="switch-row">
+              <input type="checkbox" id="chkReplayPath" />
+              <span class="switch"></span>
+              <span class="switch-text"><b>Refazer o caminho do mouse</b><small>Move o mouse até o botão antes de verificar (ativa a cor de "hover")</small></span>
+            </label>
+
+            <label class="switch-row">
+              <input type="checkbox" id="chkIsLongClick" />
+              <span class="switch"></span>
+              <span class="switch-text"><b>Clique longo / arrastar</b><small>Segurar o botão ou arrastar para selecionar pastas e arquivos</small></span>
+            </label>
+
+            <div class="sub-panel" id="longClickPanel">
+              <div class="field">
+                <label for="selLongClickMode">Como verificar o clique longo</label>
+                <select class="input" id="selLongClickMode">
+                  <option value="start_and_end">Verificar no início e no fim</option>
+                  <option value="start_only">Verificar só no início</option>
+                  <option value="ignore_verification">Não verificar (arrastar direto)</option>
+                </select>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="inpHoldDuration">Segurar por (s)</label>
+                  <input type="number" class="input" id="inpHoldDuration" step="0.05" min="0" max="600" />
+                </div>
+                <div class="field">
+                  <label for="inpEndX">Soltar em X</label>
+                  <input type="number" class="input" id="inpEndX" step="1" />
+                </div>
+                <div class="field">
+                  <label for="inpEndY">Soltar em Y</label>
+                  <input type="number" class="input" id="inpEndY" step="1" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verificação -->
+          <div class="card only-click">
+            <div class="card-title"><svg><use href="#i-eye"/></svg>Verificação do botão</div>
+
+            <label class="switch-row">
+              <input type="checkbox" id="chkUseLetters" />
+              <span class="switch"></span>
+              <span class="switch-text"><b>Conferir contorno, letras e cor</b><small>Só clica quando o botão na tela for igual ao gravado</small></span>
+            </label>
+
+            <div class="field">
+              <label for="inpStepConf">Precisão mínima <em>— maior = mais rigoroso</em></label>
+              <div class="range-row">
+                <input type="range" class="range" id="rngStepConf" min="30" max="99" step="1" />
+                <input type="number" class="input input-num" id="inpStepConf" step="1" min="30" max="99" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inpStepColorTol">Tolerância de cor <em>— maior = aceita cores mais diferentes</em></label>
+              <div class="range-row">
+                <input type="range" class="range" id="rngStepColorTol" min="5" max="160" step="1" />
+                <input type="number" class="input input-num" id="inpStepColorTol" step="1" min="5" max="160" />
+                <span class="unit"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Onde procurar o botão</label>
+              <div class="segmented" data-target="selSearchMode">
+                <button type="button" data-value="exact">Posição exata</button>
+                <button type="button" data-value="region">Perto (±90px)</button>
+                <button type="button" data-value="fullscreen">Tela inteira</button>
+              </div>
+              <select id="selSearchMode" hidden>
+                <option value="region">region</option>
+                <option value="exact">exact</option>
+                <option value="fullscreen">fullscreen</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Botão anterior parecido -->
+          <div class="card only-click">
+            <div class="card-title"><svg><use href="#i-shield"/></svg>Não confundir com o passo anterior</div>
+            <div class="radio-cards" data-target="selAfterPrev">
+              <button type="button" data-value="auto"><b>Automático</b><small>Não clica enquanto a tela ainda mostra o botão do passo anterior</small></button>
+              <button type="button" data-value="change"><b>Esperar a tela mudar</b><small>Para botões iguais em telas seguidas (ex.: "Avançar" em várias telas)</small></button>
+              <button type="button" data-value="off"><b>Desligado</b><small>Clica assim que encontrar o botão</small></button>
+            </div>
+            <select id="selAfterPrev" hidden>
+              <option value="auto">auto</option>
+              <option value="change">change</option>
+              <option value="off">off</option>
+            </select>
+          </div>
+
+          <!-- Se não aparecer -->
+          <div class="card only-click">
+            <div class="card-title"><svg><use href="#i-clock"/></svg>Se o botão não aparecer</div>
+            <div class="radio-cards" data-target="selWaitMode">
+              <button type="button" data-value="wait_until_appear"><b>Esperar sempre</b><small>Nunca clica antes do botão aparecer</small></button>
+              <button type="button" data-value="skip_after_timeout"><b>Pular o passo</b><small>Segue para o próximo após o tempo limite</small></button>
+              <button type="button" data-value="stop_after_timeout"><b>Parar tudo</b><small>Interrompe a repetição após o tempo limite</small></button>
+            </div>
+            <select id="selWaitMode" hidden>
+              <option value="wait_until_appear">wait</option>
+              <option value="skip_after_timeout">skip</option>
+              <option value="stop_after_timeout">stop</option>
+            </select>
+            <div class="field" id="timeoutField">
+              <label for="inpStepTimeout">Tempo limite <em>(segundos)</em></label>
+              <input type="number" class="input input-short" id="inpStepTimeout" step="1" min="1" max="3600" />
+            </div>
+            <label class="switch-row" id="skipKeysField">
+              <input type="checkbox" id="chkSkipKeys" />
+              <span class="switch"></span>
+              <span class="switch-text"><b>Pular também a digitação logo depois</b><small>Sem este clique, o cursor pode estar em outro campo. Desligue se este botão for só um aviso que às vezes aparece</small></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PÁGINA 2: REPETIÇÃO ==================== -->
+      <section class="page" id="tabPane2">
+        <div class="page-head">
+          <div>
+            <h1>Repetição</h1>
+            <p class="page-sub">Velocidade e quantidade de vezes que a automação é executada. Salvo automaticamente.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><svg><use href="#i-zap"/></svg>Velocidade</div>
+          <div class="segmented segmented-lg" data-target="selSpeedMode">
+            <button type="button" data-value="turbo"><b>Turbo</b><small>Máxima</small></button>
+            <button type="button" data-value="4x"><b>4×</b><small>Muito rápido</small></button>
+            <button type="button" data-value="2x"><b>2×</b><small>Rápido</small></button>
+            <button type="button" data-value="1x"><b>1×</b><small>Tempo gravado</small></button>
+          </div>
+          <select id="selSpeedMode" hidden>
+            <option value="turbo">turbo</option><option value="4x">4x</option><option value="2x">2x</option><option value="1x">1x</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><svg><use href="#i-repeat"/></svg>Quantas vezes repetir</div>
+          <label class="switch-row">
+            <input type="checkbox" id="chkInfiniteLoop" />
+            <span class="switch"></span>
+            <span class="switch-text"><b>Repetir sem parar</b><small>Continua até você apertar a tecla de Parar</small></span>
+          </label>
+          <div class="grid-2">
+            <div class="field" id="repeatCountField">
+              <label for="inpRepeatCount">Número de ciclos</label>
+              <input type="number" class="input" id="inpRepeatCount" min="1" max="99999" />
+            </div>
+            <div class="field">
+              <label for="inpLoopInterval">Pausa entre ciclos <em>(segundos)</em></label>
+              <input type="number" class="input" id="inpLoopInterval" step="0.1" min="0.05" max="3600" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="scheduleCard">
+          <div class="card-title"><svg><use href="#i-alarm"/></svg>Agendar início</div>
+          <p class="card-desc">Começa a repetição sozinho no horário escolhido, com as opções acima. Deixe o programa aberto.</p>
+          <div class="sched-row">
+            <div class="field">
+              <label for="inpSchedTime">Horário</label>
+              <input type="time" class="input input-time" id="inpSchedTime" value="08:00" />
+            </div>
+            <label class="switch-row sched-daily">
+              <input type="checkbox" id="chkSchedDaily" />
+              <span class="switch"></span>
+              <span class="switch-text"><b>Todos os dias</b><small>Senão, só uma vez</small></span>
+            </label>
+            <div class="sched-actions">
+              <button class="btn btn-primary" id="btnSchedSet" onclick="applySchedule()"><svg><use href="#i-alarm"/></svg><span>Agendar</span></button>
+              <button class="btn" id="btnSchedCancel" onclick="apiCall('cancel_schedule')" hidden>Cancelar</button>
+            </div>
+          </div>
+          <div class="sched-status" id="schedStatus">Nenhum agendamento.</div>
+          <span class="hint">Até a hora marcada, o computador não entra em descanso e a tela não desliga — com a tela bloqueada os botões não aparecem.</span>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><svg><use href="#i-target"/></svg>Gravação</div>
+          <div class="field">
+            <label for="selDefaultLongClickMode">Verificação padrão para cliques longos novos</label>
+            <select class="input" id="selDefaultLongClickMode">
+              <option value="start_and_end">Verificar no início e no fim</option>
+              <option value="start_only">Verificar só no início</option>
+              <option value="ignore_verification">Não verificar (arrastar direto)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tamanho da área capturada ao redor do clique <em>(pixels)</em></label>
+            <div class="field-row">
+              <input type="number" class="input input-num" id="inpTemplateW" step="4" min="36" max="240" />
+              <span class="unit">×</span>
+              <input type="number" class="input input-num" id="inpTemplateH" step="4" min="24" max="160" />
+            </div>
+          </div>
+          <label class="switch-row">
+            <input type="checkbox" id="chkMinimizeOnRecord" />
+            <span class="switch"></span>
+            <span class="switch-text"><b>Esconder esta janela ao gravar, repetir e ensaiar</b><small>Recomendado: na frente, ela perde cliques na gravação e cobre os botões na repetição. Uma barrinha no topo da tela mostra o andamento e o botão Parar</small></span>
+          </label>
+          <label class="switch-row">
+            <input type="checkbox" id="chkRecordKeyboard" />
+            <span class="switch"></span>
+            <span class="switch-text"><b>Gravar também o que eu digitar</b><small>Textos viram passos "Digitar" e atalhos viram "Apertar Ctrl+S", "Apertar Enter"... O texto fica salvo na gravação: não digite senhas enquanto grava.</small></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ==================== PÁGINA 5: FALHAS ==================== -->
+      <section class="page" id="tabPane5">
+        <div class="page-head">
+          <div>
+            <h1>Fotos das falhas</h1>
+            <p class="page-sub">Quando um passo é pulado, a repetição para ou um botão demora demais, o programa fotografa a tela e marca onde o botão era esperado.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn" onclick="apiCall('open_failures_folder')"><svg><use href="#i-folder"/></svg>Abrir pasta</button>
+            <button class="btn btn-ghost-danger" onclick="confirmClearFailures()"><svg><use href="#i-trash"/></svg>Apagar fotos</button>
+          </div>
+        </div>
+
+        <div class="card card-tight">
+          <label class="switch-row">
+            <input type="checkbox" id="chkFailurePhotos" />
+            <span class="switch"></span>
+            <span class="switch-text"><b>Tirar foto quando um passo falhar</b><small>Guarda as 50 fotos mais recentes no seu computador</small></span>
+          </label>
+        </div>
+
+        <div class="fail-grid" id="failGrid"></div>
+      </section>
+
+      <!-- ==================== PÁGINA 3: CONFIGURAÇÕES ==================== -->
+      <section class="page" id="tabPane3">
+        <div class="page-head">
+          <div>
+            <h1>Configurações</h1>
+            <p class="page-sub">Teclas de atalho e aparência do programa.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><svg><use href="#i-key"/></svg>Teclas de atalho</div>
+          <p class="card-desc">Funcionam mesmo com outro programa em primeiro plano. Escolha na lista ou clique em <b>Capturar</b> e aperte a tecla desejada.</p>
+
+          <div class="hk-row">
+            <div class="hk-name"><span class="hk-dot rec"></span>Gravar / finalizar</div>
+            <select class="input" id="selHkRecord" onchange="onSelectHotkey('record', this.value)"></select>
+            <button class="btn btn-sm" id="btnCapRecord" onclick="startHotkeyCapture('record')">Capturar</button>
+          </div>
+          <div class="hk-row">
+            <div class="hk-name"><span class="hk-dot play"></span>Repetir / pausar</div>
+            <select class="input" id="selHkPlay" onchange="onSelectHotkey('play', this.value)"></select>
+            <button class="btn btn-sm" id="btnCapPlay" onclick="startHotkeyCapture('play')">Capturar</button>
+          </div>
+          <div class="hk-row">
+            <div class="hk-name"><span class="hk-dot stop"></span>Parar</div>
+            <select class="input" id="selHkStop" onchange="onSelectHotkey('stop', this.value)"></select>
+            <button class="btn btn-sm" id="btnCapStop" onclick="startHotkeyCapture('stop')">Capturar</button>
+          </div>
+
+          <div class="card-foot">
+            <span class="muted" id="lblHotkeySummary">ESC sempre para a repetição, independente do atalho escolhido.</span>
+            <button class="btn btn-sm" onclick="apiCall('reset_hotkeys')">Restaurar padrão (F8 / F9 / ESC)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><svg><use href="#i-palette"/></svg>Tema</div>
+          <div class="theme-grid" id="themeGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PÁGINA 4: ATUALIZAÇÕES ==================== -->
+      <section class="page" id="tabPane4">
+        <div class="page-head">
+          <div>
+            <h1>Atualizações e licença</h1>
+            <p class="page-sub">O programa procura novas versões sozinho sempre que é aberto.</p>
+          </div>
+        </div>
+
+        <div class="card version-card">
+          <div class="version-big">
+            <span class="muted">Versão instalada</span>
+            <b id="updTitle">v0.00</b>
+          </div>
+          <div class="version-actions">
+            <span class="muted" id="updRepoUrl">github.com/murylosilvalopes22-cell/MacroAutomacao</span>
+            <button class="btn btn-primary" id="btnUpdateTop" onclick="apiCall('check_updates_manual')"><svg><use href="#i-cloud"/></svg>Procurar atualização</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><svg><use href="#i-crown"/></svg>Licença</div>
+          <div class="lic-row">
+            <div>
+              <div class="lic-status" id="menuLicStatus">Verificando...</div>
+              <div class="muted" id="licHwidShort"></div>
+            </div>
+            <button class="btn" onclick="openLicenseModal()">Gerenciar licença</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ==================== NOTIFICAÇÕES (TOASTS) ==================== -->
+<div class="toasts" id="toasts"></div>
+
+<!-- ==================== MODAL DE ATUALIZAÇÃO ==================== -->
+<div class="modal-backdrop" id="updateModal">
+  <div class="modal">
+    <div class="modal-title" id="updModalTitle">Nova atualização encontrada</div>
+    <div class="modal-sub" id="updModalSub">Versão anterior ➔ Nova versão</div>
+    <div class="modal-notes" id="updModalNotes">Melhorias de estabilidade e desempenho.</div>
+    <div class="modal-status" id="updModalStatus">Preparando download...</div>
+    <div class="progress"><div class="progress-fill" id="updModalBar"></div></div>
+    <div class="modal-actions">
+      <button class="btn" id="btnUpdLater" onclick="closeUpdateModal()">Mais tarde</button>
+      <button class="btn btn-primary" id="btnUpdConfirm" onclick="apiCall('start_update_download')">Atualizar agora</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL DE AVISO / CONFIRMAÇÃO ==================== -->
+<div class="modal-backdrop" id="dialogModal">
+  <div class="modal modal-sm">
+    <div class="modal-title" id="dlgTitle">Aviso</div>
+    <div class="modal-notes" id="dlgMessage"></div>
+    <div class="modal-actions" id="dlgActions">
+      <button class="btn btn-primary" onclick="closeDialogModal()">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VISUALIZADOR DE FOTO DE FALHA ==================== -->
+<div class="modal-backdrop" id="photoModal">
+  <div class="modal modal-photo">
+    <div class="photo-head">
+      <div>
+        <div class="modal-title" id="photoTitle">Foto da falha</div>
+        <div class="modal-sub" id="photoSub"></div>
+      </div>
+      <button class="icon-btn" onclick="closePhotoModal()" title="Fechar"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="photo-frame" id="photoFrame">Carregando…</div>
+    <div class="photo-reason" id="photoReason"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closePhotoModal()">Fechar</button>
+      <button class="btn btn-primary" id="btnPhotoStep" onclick="goToPhotoStep()"><svg><use href="#i-edit"/></svg>Abrir o passo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL DE LICENÇA ==================== -->
+<div class="modal-backdrop" id="licenseModal">
+  <div class="modal">
+    <div class="modal-title" id="licModalTitle">Ativação de licença</div>
+    <div class="modal-sub" id="licModalSub">Para usar o MacroAutomação neste computador, ative sua licença.</div>
+
+    <div class="field">
+      <label for="licMachineHwid">ID desta máquina (envie para o suporte)</label>
+      <div class="field-row">
+        <input type="text" class="input mono" id="licMachineHwid" readonly />
+        <button class="btn" id="btnCopyHwid" onclick="copyHwidToClipboard()">Copiar ID</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="licKeyInput">Chave de ativação</label>
+      <textarea class="input textarea mono" id="licKeyInput" rows="3" placeholder="Cole aqui a chave fornecida (MACRO-LIC-...)"></textarea>
+    </div>
+
+    <div class="lic-feedback" id="licFeedbackMsg"></div>
+
+    <div class="modal-actions" id="licModalActions">
+      <button class="btn" id="btnLicClose" onclick="closeLicenseModal()">Fechar</button>
+      <button class="btn btn-primary" id="btnLicActivate" onclick="submitActivation()">Ativar licença</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
