@@ -1,11 +1,11 @@
 {
   "app": "MacroAutomacao",
-  "version": "0.32",
+  "version": "0.33",
   "repository": "https://github.com/murylosilvalopes22-cell/MacroAutomacao",
-  "changelog": "Anti-Deimon: A gravacao nao perde mais passos quando a janela do programa fica na frente. Agora a janela se esconde ao gravar e uma barrinha no topo da tela mostra quantos passos foram gravados, com o botao Parar. Clicar na janela do programa durante a gravacao mostra um aviso.",
+  "changelog": "Ao repetir e ensaiar, a janela do programa se esconde e a barrinha no topo mostra o andamento e o botao Parar. Se um clique for pulado, o programa nao digita mais no campo errado. Abrir outra gravacao pergunta se quer salvar a atual, e gravar de novo pergunta se quer manter os passos antigos, os dois com Desfazer. So uma copia do programa abre por vez. Correcao: a janela nao volta mais em branco depois de gravar.",
   "notes": "Teste UPDATE",
-  "sha256": "4e6d3f4b5f48a3f29ec4bec32074e23537a0899f909854006321f61b41004892",
-  "size": 79145053,
-  "release_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/tag/v0.32",
-  "exe_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/download/v0.32/MacroAutomacao.exe"
+  "sha256": "62dba22a129e30a3090c9061b237662236a68a88e6e2331931cacb7e41c3ced4",
+  "size": 79159927,
+  "release_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/tag/v0.33",
+  "exe_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/download/v0.33/MacroAutomacao.exe"
 }
