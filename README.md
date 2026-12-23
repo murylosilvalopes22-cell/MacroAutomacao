@@ -1,7 +1,6 @@
 # MacroAutomacao
 
-Gravador e repetidor de cliques e teclado para Windows, com verificação visual: antes de clicar,
-o programa confere se o botão certo está mesmo na tela.
+Programa de macro de código aberto para repetição de ações no Windows.
 
 **[Baixar o programa pronto (.exe)](https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/latest)**
 
