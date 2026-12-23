@@ -1,11 +1,11 @@
 {
   "app": "MacroAutomacao",
-  "version": "0.33",
+  "version": "0.34",
   "repository": "https://github.com/murylosilvalopes22-cell/MacroAutomacao",
-  "changelog": "Ao repetir e ensaiar, a janela do programa se esconde e a barrinha no topo mostra o andamento e o botao Parar. Se um clique for pulado, o programa nao digita mais no campo errado. Abrir outra gravacao pergunta se quer salvar a atual, e gravar de novo pergunta se quer manter os passos antigos, os dois com Desfazer. So uma copia do programa abre por vez. Correcao: a janela nao volta mais em branco depois de gravar.",
+  "changelog": "Nova aba Criador: desenhe um macro com blocos ligados por setas e faça ele enxergar a tela, por cor ou por imagem. O bloco Seguir mantém uma coisa em cima da outra, como a barra e o peixe num jogo de pesca, e vem com um treino pronto para experimentar. Tem também modelos para clicar quando algo aparecer e apertar uma tecla quando a vida baixar. Jogos online podem punir quem usa macro. Gravar e repetir continuam iguais.",
   "notes": "Teste UPDATE",
-  "sha256": "62dba22a129e30a3090c9061b237662236a68a88e6e2331931cacb7e41c3ced4",
-  "size": 79159927,
-  "release_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/tag/v0.33",
-  "exe_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/download/v0.33/MacroAutomacao.exe"
+  "sha256": "7c84ac4fdd16348f318fabca17dccfa468567f909200c291edd6b8d77af896de",
+  "size": 79314782,
+  "release_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/tag/v0.34",
+  "exe_url": "https://github.com/murylosilvalopes22-cell/MacroAutomacao/releases/download/v0.34/MacroAutomacao.exe"
 }
